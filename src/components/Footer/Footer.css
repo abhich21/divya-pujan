@@ -1,0 +1,32 @@
+/* src/components/Footer/Footer.css */
+.footer {
+  background: var(--primary-color);
+    
+}
+
+.footer h5 {
+  color: #fff;
+  font-weight: bold;
+}
+
+.footer-description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8); /* Slightly transparent white for description */
+}
+
+.social-links a {
+  font-size: 2rem;
+  transition: transform 0.3s ease-in-out;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+  color: #ffcc00; /* Yellowish color on hover */
+}
+
+.social-icon {
+  vertical-align: middle;
+}
+
+/* Ensure the Font Awesome icons are available for contact details */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css");

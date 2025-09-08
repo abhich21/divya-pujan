@@ -1,0 +1,55 @@
+/* src/components/Cards/PoojaCard.css */
+.pooja-card {
+  text-align: center;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pooja-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25); 
+}
+
+.pooja-card img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.pooja-title {
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 5px;
+}
+
+.pooja-samagri-list {
+  font-size: 0.9rem;
+  color: #777;
+  line-height: 1.4;
+  height: 60px; /* Fixed height for consistent card size */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Limit to 3 lines */
+  -webkit-box-orient: vertical;
+}
+
+.samagri-label {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.view-details-btn {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: white !important;
+  width: 100%;
+}
+
+.view-details-btn:hover,
+.view-details-btn:focus {
+  background-color: var(--primary-hover-color) !important;
+  border-color: var(--primary-hover-color) !important;
+}

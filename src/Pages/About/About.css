@@ -1,0 +1,6 @@
+.container h2 {
+  color: var(--primary-color);
+}
+.lead {
+  color: var(--text-color);
+}

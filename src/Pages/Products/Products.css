@@ -1,0 +1,31 @@
+.about-container, .services-container {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.section-title {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+/* Card styles for About page */
+.usp-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.usp-card:hover {
+  transform: translateY(-5px);
+}
+
+.usp-icon {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}

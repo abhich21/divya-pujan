@@ -1,0 +1,6 @@
+.container h2 {
+  color: var(--primary-color);
+}
+.list-group-item {
+  background: var(--bg-color);
+}

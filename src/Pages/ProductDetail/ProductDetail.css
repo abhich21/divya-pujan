@@ -1,0 +1,22 @@
+.product-detail-img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.product-title {
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.product-price {
+  color: #444;
+  margin: 10px 0;
+  font-size: 1.4rem;
+}
+
+.product-detail p {
+  font-size: 1rem;
+  color: var(--text-color);
+}

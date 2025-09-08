@@ -1,0 +1,36 @@
+.scrolling-label-container {
+          display: flex;
+          overflow: hidden;
+          position: relative;
+          background-color: #ff6600;
+          padding: 10px 0;
+          white-space: nowrap;
+          width: 100%;
+        }
+
+        .scrolling-label-text {
+          display: flex;
+          animation: scroll-right 10s linear infinite;
+          /* Start the animation with the text positioned to the left */
+          transform: translateX(-100%);
+        }
+
+        .scrolling-content {
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: #FFFFFF;
+          /* The width of a single text block */
+          min-width: 100%;
+        }
+
+        @keyframes scroll-right {
+          from {
+            
+            transform: translateX(0%);
+          }
+          to {
+           
+            
+            transform: translateX(-100%);
+          }
+        }

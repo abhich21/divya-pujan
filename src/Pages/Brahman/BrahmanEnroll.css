@@ -1,0 +1,6 @@
+.container h2 {
+  color: var(--primary-color);
+}
+.form-control {
+  border-radius: 8px;
+}

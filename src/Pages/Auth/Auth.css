@@ -1,0 +1,17 @@
+.auth-container {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: var(--bg-color);
+}
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+}
+.error {
+  color: red;
+  font-size: 0.8rem;
+}

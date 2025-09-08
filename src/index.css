@@ -1,0 +1,16 @@
+:root {
+  --primary-color: #ff6600;
+  --secondary-color: #6c63ff;
+  --bg-color: #ffffff;
+  --text-color: #333333;
+}
+
+:hover {
+  --primary-hover-color: #ff8c00;
+  
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #eaeaea;
+}

@@ -1,0 +1,7 @@
+.container h2 {
+  color: var(--primary-color);
+}
+p {
+  font-size: 1.1rem;
+  color: var(--text-color);
+}

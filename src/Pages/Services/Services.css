@@ -1,0 +1,58 @@
+/* src/pages/About/About.css and src/pages/Services/Services.css */
+.about-container, .services-container {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.section-title {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+/* Card styles for About page */
+.usp-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.usp-card:hover {
+  transform: translateY(-5px);
+}
+
+.usp-icon {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+/* Card styles for Services page */
+.service-card {
+  height: 350px; /* Setting a fixed height */
+  display: flex; /* Using flexbox for content alignment */
+  flex-direction: column;
+  justify-content: space-between; /* Spacing out content */
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon-container {
+  background: linear-gradient(45deg, var(--primary-color), var(--primary-color-light));
+  padding: 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.service-icon {
+  font-size: 4rem;
+  color: var(--primary-color);
+}
