@@ -1,9 +1,9 @@
 import React, { useRef } from "react";
 import HeroCarousel from "../../components/Carousel/HeroCarousel";
 import ProductCard from "../../components/Cards/ProductCard";
-import PoojaCard from "../../components/Cards/PoojaCard"; // Import the new PoojaCard
+import PoojaCard from "../../components/Cards/PoojaCard"; 
 import { Button } from "antd";
-import { LeftOutlined, RightOutlined } from '@ant-design/icons'; // Import the icons
+import { LeftOutlined, RightOutlined } from '@ant-design/icons'; 
 import "./Home.css";
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from "react-redux";
@@ -15,143 +15,152 @@ import CollectionCard from "../../components/CollectionCard/CollectionCard";
 const dummyPooja = [
   { id: 1, name: "Rudra Abhishek", image: "/rudra-abhishek.jpg", samagri: ["Bel Patra", "Dhatura", "Ganga Jal", "Doodh", "Shahad", "Ghee", "Sugandh"] },
   { id: 2, name: "Sunderkaand Paath", image: "/sunderkaand.jpg", samagri: ["Ladoo", "Sindoor", "Chandan", "Deepak", "Agarbatti", "Phool", "Tulsi"] },
-  { id: 3, name: "Vishnu Katha", image: "/vishnu-katha.jpg", samagri: ["Kesar", "Paan", "Supari", "Elaichi", "Lavang", "Akshat", "Mishri"] },
-  { id: 4, name: "Satyanarayan Puja", image: "/satyanarayan.jpg", samagri: ["Kalash", "Pooja Thali", "Kala til", "Dhan", "Panchamrut", "Naivedyam", "Pushp"] },
-  { id: 5, name: "Satyanarayan Puja", image: "/satyanarayan.jpg", samagri: ["Kalash", "Pooja Thali", "Kala til", "Dhan", "Panchamrut", "Naivedyam", "Pushp"] },
+  { id: 3, name: "Vishnu Katha", image: "/vishnu-katha.jpg", samagri: ["Kesar", "Paan", "Supari", "Elaichi", "Lavang", "Akshat", "Mooli", "Ghee", "Phool"] },
+  { id: 4, name: "Ganesh Puja", image: "/ganesh-puja.jpg", samagri: ["Durva", "Modak", "Red Flower", "Sindoor", "Chandan", "Deepak", "Agarbatti"] },
+  { id: 5, name: "Laxmi Puja", image: "/laxmi-puja.jpg", samagri: ["Lotus", "Kesar", "Deepak", "Agarbatti", "Coins", "Sweets", "Kalash"] },
+  { id: 6, name: "Navgrah Shanti", image: "/navgrah-shanti.jpg", samagri: ["Wood", "Navgrah Yantra", "Ghee", "Milk", "Curd", "Honey", "Sugar"] },
 ];
 
 const dummyProducts = [
-  { id: 1, name: "Ganesh Idol", price: 500, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 2, name: "Diya Set", price: 200, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 3, name: "Pooja Thali", price: 700, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 4, name: "Incense Sticks", price: 50, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 5, name: "Camphor", price: 30, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 6, name: "Pooja Bell", price: 150, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 7, name: "Ghee Bottle", price: 120, image: "https://i.pinimg.com/236x/69/b9/6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
-  { id: 8, name: "Chandan Tika", price: 80, image: "https://i.pinimg.com/236x/69/b9-6a/69b96a8f2a959dba5d26b77613e17dd2.jpg" },
+  { id: 1, name: "Brass Pooja Kalash", price: 300, originalPrice: 450, image: "/kalash.jpg", ratings: { avg: 4.5, count: 120 }, quantityRemain: 50, trending: true, category: "Brassware" },
+  { id: 2, name: "Premium Coconut Samagri", price: 60, originalPrice: null, image: "/coconut.jpg", ratings: { avg: 4.8, count: 85 }, quantityRemain: 0, trending: false, category: "Essentials" },
+  { id: 3, name: "Organic Roli Powder", price: 20, originalPrice: 25, image: "/roli.jpg", ratings: { avg: 4.1, count: 250 }, quantityRemain: 10, trending: true, category: "Powders" },
+  { id: 4, name: "Aromatic Camphor Tablets (100g)", price: 30, originalPrice: null, image: "/camphor.jpg", ratings: { avg: 4.9, count: 98 }, quantityRemain: 5, trending: false, category: "Incense" },
+  { id: 5, name: "Handcrafted Pooja Bell", price: 150, originalPrice: 200, image: "/bell.jpg", ratings: { avg: 4.4, count: 45 }, quantityRemain: 0, trending: false, category: "Brassware" },
+  { id: 6, name: "Pure Cow Ghee Bottle (200ml)", price: 120, originalPrice: null, image: "/ghee.jpg", ratings: { avg: 4.7, count: 150 }, quantityRemain: 75, trending: true, category: "Essentials" },
+  { id: 7, name: "Sandalwood Chandan Tika", price: 80, originalPrice: 100, image: "/chandan.jpg", ratings: { avg: 4.2, count: 32 }, quantityRemain: 2, trending: false, category: "Powders" },
+  { id: 8, name: "Tulsi Jaap Mala", price: 250, originalPrice: 300, image: "/mala.jpg", ratings: { avg: 4.6, count: 60 }, quantityRemain: 12, trending: true, category: "Accessories" },
+  { id: 9, name: "Terracotta Diya Set (12 pcs)", price: 200, originalPrice: 250, image: "/diya.jpg", ratings: { avg: 4.0, count: 180 }, quantityRemain: 30, trending: false, category: "Clayware" },
+  { id: 10, name: "Small Brass Ganesh Idol", price: 600, originalPrice: 750, image: "/ganesh-idol.jpg", ratings: { avg: 4.9, count: 220 }, quantityRemain: 8, trending: true, category: "Idols" },
+  { id: 11, name: "Copper Lota", price: 300, originalPrice: null, image: "/copper-lota.jpg", ratings: { avg: 4.3, count: 50 }, quantityRemain: 25, trending: false, category: "Copperware" },
+  { id: 12, name: "Incense Sticks (Pack of 6)", price: 150, originalPrice: 180, image: "/incense.jpg", ratings: { avg: 4.5, count: 190 }, quantityRemain: 40, trending: true, category: "Incense" },
 ];
 
 const collections = [
-  {
-    title: "Diya",
-    image: "/kerala-diya.jpg",
-    link: "kerala-diya"
-  },
-  {
-    title: "Pooja Thali",
-    image: "/pooja-thali.jpg",
-    link: "pooja-thali"
-  },
-  {
-    title: "Sankhs",
-    image: "/chimney-diya.jpg",
-    link: "chimney-diya"
-  },
+  { title: "Kerala Deepam", image: "/collection-1.jpg", link: "kerala-deepam" },
+  { title: "Pure Copper Samagri", image: "/collection-2.jpg", link: "copper-samagri" },
+  { title: "Divine Brass Idols", image: "/collection-3.jpg", link: "brass-idols" },
 ];
 
+
 const Home = () => {
-  const navigate = useNavigate();
+  const trendingRef = useRef(null);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const scroll = (direction) => {
+    if (trendingRef.current) {
+      const scrollAmount = 300; // Adjust scroll distance
+      const currentScroll = trendingRef.current.scrollLeft;
+      trendingRef.current.scrollTo({
+        left: currentScroll + (direction === 'left' ? -scrollAmount : scrollAmount),
+        behavior: 'smooth'
+      });
+    }
+  };
 
   const handleViewMore = () => {
-    navigate('/products');
+    navigate('/all-products');
   };
-
-  const scrollContainerRef = useRef(null);
-
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollLeft -= 250;
-    }
-  };
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollLeft += 250;
-    }
+  
+  const handleViewMorePooja = () => {
+    navigate('/all-pooja');
   };
 
   return (
     <div className="home-container">
-      <HeroCarousel />
       <ScrollingLabel />
-      
-      {/* Updated Trending Section */}
-      <section className="samagri-section container my-5">
-        <h3 className="section-title text-center">Trending Poojas of Ashwin Maas (This Month)</h3>
+      <div className="container my-4 my-lg-5">
+        <HeroCarousel />
+      </div>
+
+      {/* Trending Poojas Section */}
+      <section className="trending-section pooja-trending container my-5">
         
-        {/* Scrollable Container with Buttons */}
-        <div className="scroll-container">
-          <Button
-            shape="circle"
-            icon={<LeftOutlined />}
-            onClick={scrollLeft}
-            className="scroll-button left"
-          />
-          <div
-            ref={scrollContainerRef}
-            className="d-flex overflow-auto gap-3 py-3"
-            style={{ scrollBehavior: 'smooth' }}
+        {/* New Section Header for Title and See All Button */}
+        <div className="section-header">
+          <h3 className="section-title">Trending Poojas and Rituals</h3>
+          <Button 
+            type="link" 
+            className="view-all-btn"
+            onClick={handleViewMorePooja}
           >
-            {dummyPooja.map((p) => (
-              <div style={{ minWidth: "250px" }} key={p.id}>
-                <PoojaCard pooja={p} />
+            See All Poojas →
+          </Button>
+        </div>
+        
+        <div className="scroll-container">
+          <div className="d-flex overflow-auto trending-cards-container" ref={trendingRef}>
+            {dummyPooja.map((pooja) => (
+              <div className="trending-card-wrapper" key={pooja.id}>
+                <PoojaCard pooja={pooja} />
               </div>
             ))}
-            <Button type="primary" className="see-all bhagwa-btn">See All</Button>
           </div>
-          <Button
-            shape="circle"
-            icon={<RightOutlined />}
-            onClick={scrollRight}
-            className="scroll-button right"
-          />
-        </div>   
+          
+          {/* Attractive Scroll Buttons */}
+          <button className="scroll-button scroll-left" onClick={() => scroll('left')} aria-label="Scroll Left">
+            <LeftOutlined />
+          </button>
+          <button className="scroll-button scroll-right" onClick={() => scroll('right')} aria-label="Scroll Right">
+            <RightOutlined />
+          </button>
+        </div>
       </section>
-      {/* Collections  */}
-      <section className="container my-5">
-      <h3 className="section-title text-center">Shop by Collections</h3>
-      <div className="row">
-        {collections.map((c, i) => (
-          <div className="col-md-4 mb-3" key={i}>
-            <CollectionCard {...c} />
-          </div>
-        ))}
-      </div>
-    </section>
+      
+      {/* Shop by Collections Section */}
+      <section className="grid-section collection-grid container my-5 py-4">
+        <h3 className="section-title text-center">Shop by Collections</h3>
+        <div className="row mt-4">
+          {collections.map((c, i) => (
+            <div className="col-lg-4 col-md-6 mb-4" key={i}>
+              <CollectionCard {...c} />
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <Services />
+      <Services /> {/* Assuming Services is a static component */}
+      
       {/* All Samagri Section as a Grid */}
-      <section className="grid-section container my-5">
-        <h3 className="section-title text-center">All Samagri</h3>
+      <section className="grid-section product-grid container my-5 py-4">
+        <div className="section-header justify-content-center flex-column">
+          <h3 className="section-title text-center">Featured Pooja Samagri</h3>
+          <p className="section-subtitle text-center">Curated devotional items for your home.</p>
+        </div>
+        
         <div className="row">
           {dummyProducts.map((p) => (
-            <div className="col-md-3 col-6 mb-3" key={p.id}>
+            <div className="col-lg-3 col-md-4 col-6 mb-4" key={p.id}>
               <div
                 onClick={() => navigate(`/product/${p.id}`)}
                 style={{ cursor: "pointer" }}
               >
                 <ProductCard product={p} onAdd={() => dispatch(addToCart(p))} />
               </div>
-
             </div>
           ))}
         </div>
+        
         <div className="text-center mt-4">
           <Button 
             type="primary" 
             className="view-more-btn"
             onClick={handleViewMore}
           >
-            View More
+            View All Samagri
           </Button>
         </div>
       </section>
-      <section className="description-section container text-center my-5">
+      
+      <section className="description-section container text-center my-5 py-4">
+        <h4 className="description-heading">The Divine Pujan Experience</h4>
         <p>
-          Divya Pujan is your one-stop destination for Pooja Samagri, booking Brahmans,
-          and arranging divine rituals with authentic materials and blessings.
+          Divya Pujan is your one-stop destination for Pooja Samagri, booking Brahmans for rituals, and spiritual guidance. We ensure purity, authenticity, and timely delivery of everything you need for a divine experience at home. Our goal is to make every ritual seamless and fulfilling.
         </p>
+        <Button type="primary" className="bhagwa-btn mt-3">
+          Explore Our Story
+        </Button>
       </section>
     </div>
   );

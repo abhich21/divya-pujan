@@ -1,45 +1,30 @@
-/*
- * Updated gradient to a single "bhagwa" (saffron) color.
- * The `rgba` values are used to ensure the text remains visible.
- */
-.gradient-nav {
-  background: linear-gradient(
-    to right,
-    rgba(255, 102, 0, 1) /* A deeper orange */
-  );
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Adding a subtle shadow for depth */
-}
-
-/*
- * This class ensures text on the gradient background is always white,
- * overriding any other color settings.
- */
-.text-white-on-gradient {
-  color: white !important;
+/* Navbar with Vibrant Orange Background */
+.navbar {
+    background-color:  var(--primary-color); /* Vibrant orange from logo */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    position: relative; /* Needed for positioning the search bar */
+    z-index: 1100; /* Ensure navbar is above the search bar */
 }
 
 .navbar .nav-link {
-  color: var(--text-color);
-  font-weight: 500;
-  transition: all 0.3s ease-in-out;
+    color: #fff6e1; /* Warm off-white for text */
+    font-weight: 500;
+    transition: all 0.3s ease-in-out;
 }
 
-.navbar .nav-link:hover {
-  color: var(--primary-color);
+.nav-item-hover:hover, .search-icon:hover, .navbar-nav .nav-link:hover {
+    color: #ffffff !important; /* Brighter white for hover */
+    transform: scale(1.05);
 }
 
-.text-orange {
-  color: var(--primary-color);
+.search-icon, .navbar-nav .nav-link .ant-badge, .navbar-nav .nav-link .ant-avatar {
+    color: #fff6e1;
+    transition: color 0.3s ease;
 }
 
-/* New hover effect with a subtle glow for a more attractive look. */
-.nav-item-hover:hover {
-  color: #fff !important;
-  text-shadow: 0 0 5px #fff, 0 0 10px #fff;
-  transform: scale(1.05); /* Adding a slight scale transform */
-}
-
-/* Navbar toggler icon color for better visibility on the gradient. */
-.navbar-toggler-icon {
-  filter: brightness(0) invert(1);
+.logo-image {
+  height: 50px;
+  object-fit: contain;
 }

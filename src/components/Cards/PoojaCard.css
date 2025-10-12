@@ -1,55 +1,127 @@
 /* src/components/Cards/PoojaCard.css */
+
+.pooja-card-link {
+  text-decoration: none;
+  display: block;
+}
+
 .pooja-card {
   text-align: center;
-  border-radius: 10px;
+  /* Removed border-radius: 16px; */
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(226, 91, 14, 0.15);
+  transition: all 0.4s ease;
+  background: linear-gradient(135deg, #fff9f0 0%, #fff5e8 100%);
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.pooja-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--primary-color) 0%, 
+    var(--accent-color) 50%, 
+    var(--secondary-color) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pooja-card:hover::before {
+  opacity: 1;
 }
 
 .pooja-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25); 
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(226, 91, 14, 0.25);
+  border-color: var(--primary-color);
+}
+
+.pooja-image-container {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
 }
 
 .pooja-card img {
-  height: 180px;
+  height: 100%;
   object-fit: cover;
   width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.pooja-card:hover img {
+  transform: scale(1.1);
+}
+
+.pooja-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(226, 91, 14, 0.7) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pooja-card:hover .pooja-overlay {
+  opacity: 1;
+}
+
+.pooja-card-content {
+  padding: 1rem 0.5rem;
+  background: linear-gradient(180deg, 
+    rgba(255, 249, 240, 0.95) 0%, 
+    rgba(255, 245, 232, 1) 100%);
+  position: relative;
 }
 
 .pooja-title {
-  font-weight: bold;
-  color: var(--text-color);
-  margin-bottom: 5px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  transition: color 0.3s ease;
 }
 
-.pooja-samagri-list {
-  font-size: 0.9rem;
-  color: #777;
-  line-height: 1.4;
-  height: 60px; /* Fixed height for consistent card size */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3; /* Limit to 3 lines */
-  -webkit-box-orient: vertical;
-}
-
-.samagri-label {
-  font-weight: 600;
+.pooja-card:hover .pooja-title {
   color: var(--primary-color);
 }
 
-.view-details-btn {
-  background-color: var(--primary-color) !important;
-  border-color: var(--primary-color) !important;
-  color: white !important;
-  width: 100%;
+.pooja-decorative-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    var(--primary-color) 0%, 
+    var(--accent-color) 100%);
+  margin: 0 auto;
+  border-radius: 2px;
+  transition: width 0.4s ease;
 }
 
-.view-details-btn:hover,
-.view-details-btn:focus {
-  background-color: var(--primary-hover-color) !important;
-  border-color: var(--primary-hover-color) !important;
+.pooja-card:hover .pooja-decorative-line {
+  width: 100px;
+}
+
+/* Ant Design Card body customization */
+.pooja-card .ant-card-body {
+  padding: 0;
+  background: transparent;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pooja-image-container {
+    height: 180px;
+  }
+  
+  .pooja-title {
+    font-size: 1rem;
+  }
 }

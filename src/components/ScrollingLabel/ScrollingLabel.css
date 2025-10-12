@@ -1,36 +1,46 @@
 .scrolling-label-container {
-          display: flex;
-          overflow: hidden;
-          position: relative;
-          background-color: #ff6600;
-          padding: 10px 0;
-          white-space: nowrap;
-          width: 100%;
-        }
+  /* Using heading color for a slightly different shade of orange */
+  background-color: var(--heading-color); 
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  /* Reduced vertical padding for a sleek look */
+  padding: 8px 0; 
+  white-space: nowrap;
+  width: 100%;
+  /* Optional: Add a subtle shadow for separation from content */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+}
 
-        .scrolling-label-text {
-          display: flex;
-          animation: scroll-right 10s linear infinite;
-          /* Start the animation with the text positioned to the left */
-          transform: translateX(-100%);
-        }
+.scrolling-label-text {
+  display: flex;
+  /* Slower speed and change to 'scroll-left' for a better user experience */
+  animation: scroll-left 15s linear infinite; 
+  /* Reset initial position */
+  transform: translateX(0); 
+}
 
-        .scrolling-content {
-          font-size: 1.5rem;
-          font-weight: bold;
-          color: #FFFFFF;
-          /* The width of a single text block */
-          min-width: 100%;
-        }
+.scrolling-content {
+  font-size: 1.5rem; /* Standard, legible font size */
+  font-weight: 500; /* Medium weight for readability */
+  /* Using var(--button-text) which is white, but for a punchier look, let's use the actual white */
+  color: #FFFFFF; 
+  /* Added left/right padding to separate instances of the message */
+  padding: 0 40px; 
+  /* Ensure the content takes up its own space */
+  min-width: fit-content; 
+  /* Add subtle letter spacing for better visual appeal */
+  letter-spacing: 0.5px; 
+}
 
-        @keyframes scroll-right {
-          from {
-            
-            transform: translateX(0%);
-          }
-          to {
-           
-            
-            transform: translateX(-100%);
-          }
-        }
+/* *** New Keyframes for Seamless Leftward Scroll *** */
+@keyframes scroll-left {
+  /* Start at the beginning of the repeated content */
+  from {
+    transform: translateX(0%);
+  }
+  /* End exactly at the beginning of the second content block */
+  to {
+    transform: translateX(-50%); /* Moves one full copy of the content to the left */
+  }
+}

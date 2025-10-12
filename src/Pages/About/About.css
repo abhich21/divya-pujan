@@ -1,6 +1,127 @@
-.container h2 {
-  color: var(--primary-color);
-}
-.lead {
+/* src/pages/About/About.css */
+
+.about-container {
+  background: var(--bg-color);
   color: var(--text-color);
+}
+
+/* --- Attractive Heading Styles --- */
+.about-heading {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+/* Decorative separator line under the main title */
+.about-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  /* Primary color line */
+  background-color: var(--primary-color);
+  border-radius: 2px;
+}
+
+.about-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-color);
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+/* --- Section Title --- */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+/* --- Vision & Audience Text --- */
+.vision-text, .audience-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+    color: var(--text-color);
+}
+
+/* --- Unique Propositions (USP) Section: Equal Height Cards --- */
+
+/* 1. Ensure the Ant Design Col is a flex container */
+.usp-section .ant-col {
+    display: flex; 
+}
+
+/* 2. The Card itself must take 100% of the Col's height */
+.usp-card {
+  height: 100%; 
+  /* Attractive Styling */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.usp-card:hover {
+  transform: translateY(-8px);
+  /* Highlight border with primary color on hover */
+  border-color: var(--primary-color);
+  box-shadow: 0 10px 30px rgba(226, 91, 14, 0.15); 
+}
+
+/* 3. Ensure the card body itself uses flexbox to distribute content nicely */
+.usp-card .ant-card-body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.usp-icon {
+  font-size: 3.5rem;
+  /* Use the golden accent color */
+  color: var(--accent-color); 
+  margin-bottom: 1rem;
+  transition: all 0.4s ease;
+}
+
+.usp-card:hover .usp-icon {
+    transform: scale(1.1) rotate(-5deg);
+    color: var(--primary-color);
+}
+
+.usp-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 0.5rem;
+}
+
+.usp-desc {
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .about-heading {
+    font-size: 2rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
 }

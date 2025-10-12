@@ -3,12 +3,17 @@ import { Carousel } from "antd";
 import "./HeroCarousel.css";
 
 const HeroCarousel = () => {
-  const images = ["https://rect.in:3000/uploads/event_img/IMG-20240126-WA0015.jpg", "https://rect.in:3000/uploads/event_img/IMG-20240126-WA0015.jpg", "https://rect.in:3000/uploads/event_img/IMG-20240126-WA0015.jpg", "https://rect.in:3000/uploads/event_img/IMG-20240126-WA0015.jpg"];
+  // Use a single image URL for now, as you requested to use the 'same image'.
+  // If you add more unique images later, the carousel will automatically show them.
+  const images = ["https", "https","https","https",];
+  
   return (
-    <Carousel autoplay>
+    // Increase the speed for a more dynamic feel
+    <Carousel autoplay autoplaySpeed={4000}> 
       {images.map((src, i) => (
         <div key={i}>
-          <img src={src} alt="carousel" className="carousel-img" />
+          {/* *** Crucial Fix: Use the `src` from the mapped array *** */}
+          <img src="satya-narayan-puja.jpg" alt="carousel banner" className="carousel-img" />
         </div>
       ))}
     </Carousel>

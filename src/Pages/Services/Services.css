@@ -2,57 +2,112 @@
 .about-container, .services-container {
   background: var(--bg-color);
   color: var(--text-color);
+  padding: 40px 0; /* Add some padding if py-5 isn't enough */
 }
 
-.section-title {
-  color: var(--primary-color);
-  font-weight: 600;
-  margin-bottom: 20px;
+/* --- New Attractive Heading Styles --- */
+.services-heading {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
 }
 
-.lead {
-  font-size: 1.1rem;
+.services-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  /* Gradient line using primary and accent color */
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 2px;
 }
 
-/* Card styles for About page */
-.usp-card {
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+.services-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  margin-bottom: 0;
 }
 
-.usp-card:hover {
-  transform: translateY(-5px);
-}
-
-.usp-icon {
-  font-size: 3rem;
-  color: var(--primary-color);
-  margin-bottom: 10px;
-}
-
-/* Card styles for Services page */
+/* --- Service Card Styles --- */
 .service-card {
-  height: 350px; /* Setting a fixed height */
-  display: flex; /* Using flexbox for content alignment */
+  height: 100%; /* Use 100% height to ensure equal height in a row */
+  display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Spacing out content */
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  justify-content: flex-start;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Softer shadow */
+  transition: all 0.4s ease;
+  background: white;
+  border: 1px solid var(--border-color);
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px);
+  /* Primary color themed shadow on hover */
+  box-shadow: 0 10px 30px rgba(226, 91, 14, 0.15); 
+  border-color: var(--primary-color);
 }
 
 .card-icon-container {
-  background: linear-gradient(45deg, var(--primary-color), var(--primary-color-light));
-  padding: 20px;
-  border-radius: 10px 10px 0 0;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Soft background for icon section */
+  background: var(--bg-color); 
+  padding: 15px 0;
 }
 
 .service-icon {
-  font-size: 4rem;
-  color: var(--primary-color);
+  font-size: 3.5rem; /* Larger icon */
+  color: var(--primary-color); /* Primary color for icon */
+  transition: color 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+    color: var(--accent-color); /* Golden highlight on hover */
+}
+
+.service-card .ant-card-body {
+    flex-grow: 1; /* Allow content body to fill remaining space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+}
+
+.service-title-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 10px;
+}
+
+.service-desc-text {
+  font-size: 1rem;
+  color: var(--text-color);
+  line-height: 1.5;
+  margin-bottom: 0; 
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .services-heading {
+    font-size: 2rem;
+  }
+  .services-subtitle {
+    font-size: 1rem;
+  }
+  .card-icon-container {
+    height: 80px;
+  }
+  .service-icon {
+    font-size: 3rem;
+  }
 }

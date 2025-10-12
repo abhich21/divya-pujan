@@ -29,10 +29,14 @@ const Services = () => {
   ];
 
   return (
-    <div className="services-container">
+    <div className="services-container py-5">
       <div className="container">
-        <h2 className="text-center text-orange mb-4">Our Services</h2>
-        <Row gutter={[16, 16]} justify="center">
+        {/* Updated heading structure for better visual appeal */}
+        <div className="text-center mb-5">
+            <h2 className="services-heading">Our Divine Services</h2>
+            <p className="services-subtitle">A dedicated platform for all your spiritual and ritual needs.</p>
+        </div>
+        <Row gutter={[24, 24]} justify="center">
           {services.map((s, i) => (
             <Col xs={24} md={12} lg={6} key={i}>
               <Card 
@@ -40,8 +44,9 @@ const Services = () => {
                 hoverable
                 cover={<div className="card-icon-container">{s.icon}</div>}
               >
-                <h4>{s.title}</h4>
-                <p>{s.desc}</p>
+                {/* Added classes for title and description styling */}
+                <h4 className="service-title-text">{s.title}</h4>
+                <p className="service-desc-text">{s.desc}</p>
               </Card>
             </Col>
           ))}

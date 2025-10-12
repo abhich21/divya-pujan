@@ -1,16 +1,29 @@
 :root {
-  --primary-color: #ff6600;
-  --secondary-color: #6c63ff;
-  --bg-color: #ffffff;
-  --text-color: #333333;
+  /* Main brand colors */
+  --primary-color: #e25b0e;       /* warm orange – matches Hindi text */
+  --secondary-color: #1b8a4f;     /* deep green – matches the leaf tones */
+  --accent-color: #f4b100;        /* golden yellow – matches flower tip */
+
+  /* Backgrounds & text */
+  --bg-color: #fffaf4;            /* soft off-white with warm tint */
+  --text-color: #2e2e2e;          /* dark neutral text */
+  --heading-color: #b23a0e;       /* deeper orange for headings */
+
+  /* Button & border highlights */
+  --button-bg: var(--primary-color);
+  --button-text: #ffffff;
+  --border-color: #e6c9b3;
 }
 
 :hover {
-  --primary-hover-color: #ff8c00;
-  
+  --primary-hover-color: #ff7a1a; /* brighter orange on hover */
 }
 
+/* Dark theme */
 [data-theme="dark"] {
-  --bg-color: #121212;
-  --text-color: #eaeaea;
+  --bg-color: #181512;
+  --text-color: #f2e9e4;
+  --heading-color: #ff8a3d;
+  --button-bg: #ff8a3d;
+  --border-color: #3a2f2a;
 }

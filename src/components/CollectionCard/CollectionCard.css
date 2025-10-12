@@ -1,15 +1,17 @@
+/* Using a clean, non-rounded-edge look for modern e-commerce standard */
 .collection-card {
   position: relative;
   cursor: pointer;
   overflow: hidden;
-  border-radius: 12px;
+  /* Removed border-radius: 12px; */ 
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .collection-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  /* Subtle lift effect */
+  transform: translateY(-3px); 
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* Deeper shadow on hover */
 }
 
 .collection-img {
@@ -21,38 +23,51 @@
 }
 
 .collection-card:hover .collection-img {
-  transform: scale(1.05);
+  /* Slightly more dramatic zoom for better visual pop */
+  transform: scale(1.08);
 }
 
+/* * Enhanced Overlay Style 
+ * Using a full-width bottom overlay with a subtle gradient 
+ */
 .collection-overlay {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  color: var(--text-color);
-  background: rgba(255,255,255,0.8);
-  padding: 10px 16px;
-  border-radius: 8px;
-  backdrop-filter: blur(5px);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* Soft gradient from transparent to a dark semi-transparent color */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  /* Increased padding for a more substantial look */
+  padding: 50px 20px 20px 20px; 
+  /* Removed border-radius and backdrop-filter */
+  color: #FFFFFF; /* White text for contrast against the dark overlay */
 }
 
 .collection-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--primary-color);
+  font-size: 1.6rem; /* Larger title for prominence */
+  font-weight: 700;
+  /* Use the accent color to make the title pop against the dark background */
+  color: var(--accent-color); 
   margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Shadow for legibility */
 }
 
 .collection-subtitle {
-  font-size: 1rem;
-  margin: 0;
-  color: #333;
+  font-size: 1.1rem;
+  margin-top: 5px;
+  /* Use the background color for a warm, branded look */
+  color: var(--bg-color); 
+  font-weight: 400;
 }
 
 @media (max-width: 768px) {
   .collection-img {
-    height: 220px;
+    height: 250px; /* Slightly taller for mobile impact */
+  }
+  .collection-overlay {
+    padding: 30px 15px 15px 15px;
   }
   .collection-title {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
   }
 }

@@ -1,4 +1,3 @@
-// src/components/SearchBar/SearchBar.jsx
 import React, { useState } from "react";
 import { Input, List, Avatar } from "antd";
 import "./SearchBar.css";
@@ -12,27 +11,23 @@ const dummyProducts = [
 
 const SearchBar = ({ visible }) => {
   const [query, setQuery] = useState("");
-
-  const filtered = query
-    ? dummyProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase()))
-    : [];
+  const filtered = query ? dummyProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())) : [];
 
   return (
-    <div className={`search-bar-container ${visible ? "open" : ""}`}>
+    <div className={`search-bar-container ${visible ? 'open' : ''}`}>
       <div className="container py-3">
         <Input
-          placeholder="Search products..."
-          size="large"
+          placeholder="Search for products..."
+          className="search-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-
         {filtered.length > 0 && (
           <List
             itemLayout="horizontal"
             dataSource={filtered}
-            className="mt-3 suggestion-list"
-            renderItem={item => (
+            className="suggestion-list"
+            renderItem={(item) => (
               <List.Item className="suggestion-item">
                 <List.Item.Meta
                   avatar={<Avatar src={item.image} shape="square" size={48} />}

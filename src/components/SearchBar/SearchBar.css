@@ -1,34 +1,127 @@
 .search-bar-container {
-  position: absolute;         /* overlay instead of pushing content */
-  /* top: 64px;                   */
-  left: 0;
-  width: 100%;
-  background: var(--bg-color);
-  border-bottom: 1px solid #ddd;
-  z-index: 1050;              /* above page content but below modals */
+  position: fixed; /* Fixed positioning relative to viewport */
+  top: 70px; /* Adjust this value to match your navbar height */
+  right: 1.5rem;
+  width: 350px;
+  background: #fff6e1;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  z-index: 1050;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease, opacity 0.4s ease;
+  transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
   opacity: 0;
+  padding: 0 1rem;
 }
 
 .search-bar-container.open {
-  max-height: 300px;          /* enough space for suggestions */
+  max-height: 400px;
   opacity: 1;
+  padding: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 25px;
+  border: 2px solid #e96318;
+  outline: none;
+  box-shadow: 0 3px 10px rgba(233, 99, 24, 0.4);
+  transition: all 0.3s ease;
+  background-color: #fff;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.search-input:focus {
+  border-color: #5aa240;
+  box-shadow: 0 4px 18px rgba(90, 162, 64, 0.5);
+}
+
+.search-input::placeholder {
+  color: #999;
 }
 
 .suggestion-list {
-  max-height: 200px;
+  max-height: 250px;
   overflow-y: auto;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  background: var(--bg-color);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fdf5e6 0%, #fff8dc 100%);
+  box-shadow: inset 0 2px 8px rgba(233, 118, 29, 0.1);
+  border: 1px solid #f7c593;
+  padding: 0.75rem;
+}
+
+/* Custom scrollbar for suggestions */
+.suggestion-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.suggestion-list::-webkit-scrollbar-thumb {
+  background: #e96318;
+  border-radius: 10px;
+}
+
+.suggestion-list::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
 }
 
 .suggestion-item {
   cursor: pointer;
-  transition: background 0.2s;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  /* background: #ffffff; */
+  transition: all 0.3s ease;
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); */
 }
+
 .suggestion-item:hover {
-  background: #fdf2e9;
+  /* background: linear-gradient(135deg, #ffe4b5 0%, #ffd9b1 100%); */
+  transform: translateX(8px);
+  /* box-shadow: 0 4px 16px rgba(233, 118, 29, 0.4); */
+}
+
+.suggestion-item:last-child {
+  margin-bottom: 0;
+}
+
+.suggestion-item .ant-avatar {
+  border-radius: 8px;
+  margin-right: 14px;
+  /* box-shadow: 0 2px 6px rgba(0,0,0,0.15); */
+  border: 2px solid #f0f0f0;
+}
+
+.suggestion-item .ant-list-item-meta-title {
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 7% !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .search-bar-container {
+    right: 1rem;
+    width: 300px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .search-bar-container {
+    top: 60px;
+    width: calc(100% - 2rem);
+    right: 1rem;
+    left: 1rem;
+  }
+  
+  .suggestion-list {
+    max-height: 200px;
+  }
 }
