@@ -1,5 +1,7 @@
 import React from 'react';
-import './ScrollingLabel.css'
+import './ScrollingLabel.css';
+import Marquee from "react-fast-marquee";
+
 
 const ScrollingLabel = () => {
   // Enhanced, engaging e-commerce content
@@ -7,15 +9,23 @@ const ScrollingLabel = () => {
   
   return (
     <>
-      <div className="scrolling-label-container">
+    
+      {/* <div className="scrolling-label-container">
         <div className="scrolling-label-text">
-          {/* Repeat the content block multiple times (2-3) to ensure smooth transition points */}
           <span className="scrolling-content">{content}</span>
           <span className="scrolling-content">{content}</span>
-          {/* Optional: Add a third copy for extra visual safety in long scrolls */}
           <span className="scrolling-content">{content}</span> 
         </div>
-      </div>
+      </div> */}
+      <Marquee 
+        className="scrolling-label-container"
+        speed={80}>
+        <div className="scrolling-label-text">
+          <span className="scrolling-content">{content}</span>
+          <span className="scrolling-content">{content}</span>
+          <span className="scrolling-content">{content}</span> 
+        </div>
+      </Marquee>
     </>
   );
 };

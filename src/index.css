@@ -1,22 +1,27 @@
 :root {
   /* Main brand colors */
-  --primary-color: #e25b0e;       /* warm orange – matches Hindi text */
-  --secondary-color: #1b8a4f;     /* deep green – matches the leaf tones */
-  --accent-color: #f4b100;        /* golden yellow – matches flower tip */
+  --primary-color: linear-gradient(to right, #a07189 0%, #584b91 100%) !important;
+  --primary-add-button-color: #6456a1 !important;
+  --secondary-color: #1b8a4f;     
+  --accent-color: #f4b100;        
 
   /* Backgrounds & text */
   --bg-color: #fffaf4;            /* soft off-white with warm tint */
   --text-color: #2e2e2e;          /* dark neutral text */
-  --heading-color: #b23a0e;       /* deeper orange for headings */
+  --heading-color: #1b8a4f !important;      /* deeper orange for headings */
+  --wishlist-heart: linear-gradient(45deg, #FF3B30, #FF6B81) !important;
+  --wishlist-hover: linear-gradient(45deg, #FF1F1F, #FF8BA0) !important;
 
   /* Button & border highlights */
-  --button-bg: var(--primary-color);
+  --button-bg: var(--primary-color); 
   --button-text: #ffffff;
   --border-color: #e6c9b3;
+  --slider-background-color: #ff4b5c !important; 
+
 }
 
 :hover {
-  --primary-hover-color: #ff7a1a; /* brighter orange on hover */
+  --primary-hover-color: #574b8a; /* brighter orange on hover */
 }
 
 /* Dark theme */

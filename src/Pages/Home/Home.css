@@ -125,8 +125,8 @@
 
 /* --- Button Styles --- */
 .bhagwa-btn {
-  background-color: var(--primary-color) !important; 
-  border-color: var(--primary-color) !important;
+  background: var(--primary-add-button-color); 
+  /* border-color: var(--primary-color) !important; */
   color: white !important;
   transition: all 0.3s ease;
   font-weight: 600;

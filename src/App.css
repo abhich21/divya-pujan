@@ -1,6 +1,45 @@
+/*
+ * CONSOLIDATED VARIABLE FONT DECLARATION
+ * This approach correctly registers the 'Roboto' font family and its ranges.
+ * This should resolve issues with both Bootstrap and Ant Design components.
+ */
+
+/* 1. Declare the UP-RIGHT (Non-Italic) Variable Font */
+@font-face {
+  font-family: 'Roboto';
+  /* Path to the regular variable font file */
+  src: url('/font/Roboto-VariableFont_wdth,wght.ttf') format('truetype-variations');
+  
+  /* Define the entire available weight range (e.g., 100 to 900) */
+  font-weight: 100 900; 
+  /* Define the entire available width range */
+  font-stretch: 75% 150%; 
+  /* Crucial: Set the style to normal for non-italic variations */
+  font-style: normal; 
+  font-display: swap; 
+}
+
+/* 2. Declare the ITALIC Variable Font */
+@font-face {
+  font-family: 'Roboto';
+  /* Path to the italic variable font file */
+  src: url('/font/Roboto-Italic-VariableFont_wdth,wght.ttf') format('truetype-variations');
+  
+  /* Define the entire available weight range */
+  font-weight: 100 900; 
+  /* Define the entire available width range */
+  font-stretch: 75% 150%;
+  /* Crucial: Set the style to italic for italic variations */
+  font-style: italic; 
+  font-display: swap;
+}
+
+/* 3. Global Application (Body) */
 body {
   margin: 0;
-  font-family: "Segoe UI", sans-serif;
+  /* Apply the declared 'Roboto' font family to the body. 
+     The browser will automatically pick the correct TTF file based on font-weight and font-style. */
+  font-family: 'Roboto', sans-serif !important; 
   background-color: var(--bg-color);
   color: var(--text-color);
 }

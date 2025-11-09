@@ -70,7 +70,7 @@ const Home = () => {
   return (
     <div className="home-container">
       <ScrollingLabel />
-      <div className="container my-4 my-lg-5">
+      <div className="">
         <HeroCarousel />
       </div>
 
@@ -90,7 +90,7 @@ const Home = () => {
         </div>
         
         <div className="scroll-container">
-          <div className="d-flex overflow-auto trending-cards-container" ref={trendingRef}>
+          <div className="d-flex overflow-auto trending-cards-container py-3" ref={trendingRef}>
             {dummyPooja.map((pooja) => (
               <div className="trending-card-wrapper" key={pooja.id}>
                 <PoojaCard pooja={pooja} />

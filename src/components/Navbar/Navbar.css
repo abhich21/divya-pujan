@@ -1,6 +1,6 @@
 /* Navbar with Vibrant Orange Background */
 .navbar {
-    background-color:  var(--primary-color); /* Vibrant orange from logo */
+    background:  linear-gradient(to right, #a07189 0%, #584b91 100%) !important; /* Vibrant orange from logo */
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     padding-top: 1rem;
     padding-bottom: 1rem;

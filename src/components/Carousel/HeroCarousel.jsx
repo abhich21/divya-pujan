@@ -9,7 +9,7 @@ const HeroCarousel = () => {
   
   return (
     // Increase the speed for a more dynamic feel
-    <Carousel autoplay autoplaySpeed={4000}> 
+    <Carousel autoplay autoplaySpeed={3000}> 
       {images.map((src, i) => (
         <div key={i}>
           {/* *** Crucial Fix: Use the `src` from the mapped array *** */}

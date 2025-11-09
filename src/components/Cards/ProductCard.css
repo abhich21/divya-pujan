@@ -69,13 +69,14 @@
 }
 
 .wishlist-float-btn:hover {
-    background: var(--secondary-color);
+    background: var(--wishlist-hover);
+    box-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
     color: white;
     transform: scale(1.1);
 }
 
 .wishlist-float-btn.active {
-    background: var(--secondary-color);
+    background: var(--wishlist-heart);
     color: white;
 }
 
@@ -163,7 +164,7 @@
     text-transform: uppercase;
     border-radius: 8px;
     border: 2px solid var(--primary-color);
-    background-color: var(--primary-color);
+    background-color: var(--primary-add-button-color);
     color: white;
     transition: all 0.2s ease;
     cursor: pointer;
@@ -225,7 +226,7 @@
     right: 0;
     bottom: 0;
     background: rgba(255, 255, 255, 0.75);
-    color: var(--heading-color);
+    color: red;
     font-size: 1.5rem;
     font-weight: 700;
     display: flex;

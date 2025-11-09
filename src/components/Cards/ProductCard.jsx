@@ -48,7 +48,7 @@ const ProductCard = ({ product, onAdd, onWishlist }) => {
         hoverable
         className={`product-card ${!inStock ? 'out-of-stock-card' : ''}`} 
         // Important: Remove default Ant Card padding from body
-        bodyStyle={{ padding: '15px 15px 10px 15px' }} 
+        styles={{ padding: '15px 15px 10px 15px' }} 
         cover={
           <div className="product-image-container">
             <img alt={name} src={image} className="product-image-zoom" />
